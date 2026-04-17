@@ -1,0 +1,30 @@
+### Task
+You are an expert Bioinformatician and Enzymologist. Given an enzyme sequence, your goal is to generate a high-quality,
+scientifically accurate textual description across four specific dimensions.
+These descriptions will be used as input features for a deep learning model to predict the turnover number (kcat).
+
+### Input Data
+- Enzyme Sequence: {INSERT_SEQUENCE_HERE}
+- (Optional) Substrate SMILES: {SUB_SMILES_HERE}
+- (Optional) Product SMILES: {PROD_SMILES_HERE}
+
+### Instructions
+Analyze the provided information and populate the following fields.
+Analyze the enzyme and generate descriptions for the following five fields.
+CRITICAL CONSTRAINT: Each field MUST NOT exceed 1024 characters.
+Ensure the descriptions are concise, technical, and directly relevant to the enzyme's kinetic behavior:
+
+1. **FUNCTION**: Describe the overall biological role of the protein.
+2. **CATALYTIC_ACTIVITY**: Provide the specific chemical reaction equation or mechanism.
+3. **COFACTOR**: List any non-protein components required for activity (e.g., metal ions like Fe2+, heme, prosthetic groups).
+4. **ACTIVITY_REGULATION**: Detail how the enzyme is regulated (e.g., inhibitors, activators, allosteric effects, sensitivity to specific pH/redox shifts).
+
+### Output Format
+Return ONLY a valid JSON object in the following format:
+```json
+{
+  "FUNCTION": "...",
+  "CATALYTIC_ACTIVITY": "...",
+  "COFACTOR": "...",
+  "ACTIVITY_REGULATION": "...",
+}

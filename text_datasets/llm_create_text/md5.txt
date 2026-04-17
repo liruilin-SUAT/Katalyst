@@ -1,0 +1,9 @@
+d41d8cd98f00b204e9800998ecf8427e  ./md5.txt
+14985401b079986d0073a14a14f163fb  ./clean_datasets.csv
+1c112c71ad2bdef5b35823ff188dc2b8  ./description_prompt_3_s_clean_all.json
+edd77980e297701e0ad434b52fa9fcfe  ./train_protein_cata_comments_clean.json
+be0420d4b337455a676163f454750c3c  ./test_protein_func_comments_clean.json
+874b7fac4445b9e7adb04659cc8fe584  ./test_protein_cata_comments_clean.json
+79779fbcf37151da05f2bdb466dc851d  ./train_protein_func_comments_clean.json
+5ab92a01cf6e8de3fe55c51f1fc94850  ./description_prompt_3_s_clean.jsonl
+fd9e5fe7a8ce42255e4a841c62b8cdc5  ./all_datasets.csv

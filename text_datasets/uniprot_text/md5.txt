@@ -1,0 +1,6 @@
+d66846a5ede4ea3c7dd23ac57a9e5465  ./calaytic_text/test_protein_comments_uniport_catalytic_clean.json
+c98af84a82e82e33c7f0dfbc0fc20469  ./calaytic_text/train_protein_comments_uniport_catalytic_clean.json
+4a8a7d46ce42c1a24175dc7def8df86d  ./function_text/train_protein_comments_uniprot_func_clean.json
+e7bc0c839f1336080347244f9826a294  ./function_text/test_protein_comments_uniprot_func_clean.json
+740313060a6e8f6da0d348c7e5829b71  ./test_protein_comments.json
+f7d368b3335ea3e7d2a2e43763d3533f  ./train_protein_comments.json

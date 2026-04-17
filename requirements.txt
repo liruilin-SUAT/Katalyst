@@ -1,0 +1,10 @@
+tensorboard
+scipy
+transformers
+torch
+fair-esm
+scikit-learn
+colorama
+pandas
+rdkit
+torch_geometric
