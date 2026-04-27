@@ -12,7 +12,7 @@ import random
 import json
 from colorama import Fore, init
 
-from models.model import SMCKcat
+from models.model import Katalyst
 from models.pretrain_trfm import *
 from models.early_stop import *
 
@@ -165,7 +165,7 @@ def train(args: Namespace, seed: int):
     
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     print(Fore.RED + 'basic_model_mm is training, using {} device!'.format(device))
-    model = SMCKcat(
+    model = Katalyst(
         device=device,
         batch_size=args.batch_size,
         nhead=args.nhead,
@@ -246,7 +246,7 @@ def test(args: Namespace) -> tuple[float, float, float, float]:
     if not os.path.exists(ckpt_path):
         raise ValueError("Please provide a checkpoint path for loading the models.")
 
-    model = SMCKcat(
+    model = Katalyst(
         device=device, 
         batch_size=args.batch_size, 
         nhead=args.nhead, 
@@ -286,7 +286,7 @@ def test(args: Namespace) -> tuple[float, float, float, float]:
 if __name__ == '__main__':
     # Define hyper-parameters for training mmKcat
     parser = argparse.ArgumentParser(description='Run mmKcat for Prediction.')
-    parser.add_argument("--mode", type=str, default="train", choices=["train", "test"], help="Mode: train or test")
+    parser.add_argument("--mode", type=str, default="test", choices=["train", "test"], help="Mode: train or test")
     # training hyper-parameters
     parser.add_argument('--epoch', type=int, default=1000)
     parser.add_argument('--nhead', type=int, default=8)
@@ -301,7 +301,7 @@ if __name__ == '__main__':
     parser.add_argument('--lr', type=float, default=3e-5)
     parser.add_argument('--t_max', type=int, default=300, help='T_max for CosineAnnealingLR scheduler')
     parser.add_argument('--early_stop_patience', type=int, default=30, help='Patience for early stopping')
-    parser.add_argument("--checkpoint_path", type=str, default="./ckpt/retain",
+    parser.add_argument("--checkpoint_path", type=str, default="./ckpt/ckpt_text_GDF-MultiFusion_A-MA-MSE-Pool",
                         help="Path to the models checkpoint for saving train models or loading test models")
     parser.add_argument("--datasets_path", type=str, default="./data",)
     parser.add_argument("--ablation_log", type=str, default="logs",)

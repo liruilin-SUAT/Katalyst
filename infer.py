@@ -14,7 +14,7 @@ import pandas as pd
 import esm
 from esm.data import BatchConverter, MSABatchConverter
 from models.build_vocab import WordVocab
-from models.model import SMCKcat
+from models.model import Katalyst
 from models.text_model import ProteinDesEmbed
 
 # TEST_MASK = np.asarray([True, True, True, True]) 
@@ -42,10 +42,10 @@ def predict(
     aux_lambda = 0.7
     pred_lambda = 0.2
     contrast_lambda = 0.1
-    model = SMCKcat(device=device, batch_size=1, nhead=8, nhid=1024,
-                    nlayers=4, gcn_hidden=512, dropout=0.2, aux_lambda=aux_lambda,
-                    pred_lambda=pred_lambda, contrast_lambda=contrast_lambda, mode="test"
-                    ).to(device)
+    model = Katalyst(device=device, batch_size=1, nhead=8, nhid=1024,
+                     nlayers=4, gcn_hidden=512, dropout=0.2, aux_lambda=aux_lambda,
+                     pred_lambda=pred_lambda, contrast_lambda=contrast_lambda, mode="test"
+                     ).to(device)
     model.load_state_dict(torch.load(ckpt_path, map_location=device))
     model.test_mask = mode_mask
     model.eval()

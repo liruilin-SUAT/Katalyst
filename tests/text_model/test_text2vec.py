@@ -8,6 +8,7 @@ sys.path.append(".")
 import pickle
 import unittest
 import os
+import torch
 
 from models.text_model import ProteinDesEmbed
 
@@ -52,7 +53,7 @@ def cata_activity_text_clean(text: str) -> str:
 
 class TestProteinDesEmbed(unittest.TestCase):
     model_path = "../ckpt/pubmedbert"
-    DEVICE = "cuda:0"
+    DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 
     def test_getcwd(self):
         print("Current working directory:", os.getcwd())

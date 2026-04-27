@@ -28,7 +28,7 @@ class MaskModal(nn.Module):
         return x
 
 
-class SMCKcat(nn.Module):
+class Katalyst(nn.Module):
     def __init__(
         self,
         device: str,
@@ -59,7 +59,7 @@ class SMCKcat(nn.Module):
             pred_lambda: float, weight for auxiliary loss 2
             contrast_lambda: float, weight for auxiliary loss 3
         """
-        super(SMCKcat, self).__init__()
+        super(Katalyst, self).__init__()
 
         # Model parameters
         self.nhead = nhead
