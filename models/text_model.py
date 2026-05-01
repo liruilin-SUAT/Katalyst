@@ -218,7 +218,7 @@ if __name__ == "__main__":
     # protein_sequence = "MFLLPLPAAARVAVRHLSVKRLWAPGPAAADMTKGLVLGIYSKEKEEDEPQFTSAGENFNKLVSGKLREILNISGPPLKAGKTRTFYGLHEDFPSVVVVGLGKKTAGIDEQENWHEGKENIRAAVAAGCRQIQDLEIPSVEVDPCGDAQAAAEGAVLGLYEYDDLKQKRKVVVSAKLHGSEDQEAWQRGVLFASGQNLARRLMETPANEMTPTKFAEIVEENLKSASIKTDVFIRPKSWIEEQEMGSFLSVAKGSEEPPVFLEIHYKGSPNASEPPLVFVGKGITFDSGGISIKAAANMDLMRADMGGAATICSAIVSAAKLDLPINIVGLAPLCENMPSGKANKPGDVVRARNGKTIQVDNTDAEGRLILADALCYAHTFNPKVIINAATLTGAMDIALGSGATGVFTNSSWLWNKLFEASIETGDRVWRMPLFEHYTRQVIDCQLADVNNIGKYRSAGACTAAAFLKEFVTHPKWAHLDIAGVMTNKDEVPYLRKGMAGRPTRTLIEFLFRFSQDSA"
     # protein_embedding = get_protein_sequence_rep(protein_sequence).reshape(1, -1)
 
-    ckp_path = "/home/liruilin/Downloads/pubmedbert"
+    ckp_path = "../ckpt/pubmedbert"
     DEVICE = "cuda:0"
     protein_desc_embed = ProteinDesEmbed(model_path=ckp_path, device=DEVICE)
     text = ["FUNCTION: Involved in aliphatic epoxide carboxylation (PubMed:10411892, PubMed:11851420, PubMed:9405410). Catalyzes the reversible oxidation of (R)-2-hydroxypropyl-coenzyme M (R-HPC) to 2-oxopropyl-coenzyme M (2- KPC) (PubMed:10411892, PubMed:11851420, PubMed:15157110, PubMed:20302306). The enzyme is highly specific for the R enantiomers (PubMed:10411892, PubMed:15157110, PubMed:20302306). In vitro can also use achiral 2-propanol and short-chain (R)- and (S)-2-alkanols (PubMed:15157110). {ECO:0000269|PubMed:10411892, ECO:0000269|PubMed:11851420, ECO:0000269|PubMed:15157110, ECO:0000269|PubMed:20302306, ECO:0000269|PubMed:9405410}.",
@@ -236,15 +236,3 @@ if __name__ == "__main__":
     print("text embedding feature:\n", embedding_feature)
     print("\nshape: ",embedding_feature.shape)
 
-    # ** cross attention **
-    # alignment = ProteinTextAligner(1280, 768*2, 1024, 8).to(DEVICE)
-    # alignment(protein_embeding.to(DEVICE), embedding_feature)
-
-    # ** contrast learning **
-    # loss = BatchInfoNCELoss()
-    # prot_proj = nn.Linear(1280, 512).to(DEVICE)
-    # text_proj = nn.Linear(768*2, 512).to(DEVICE)
-    # protein_embedding_proj = prot_proj(protein_embedding.to(DEVICE))
-    # embedding_feature_proj = text_proj(embedding_feature)
-    # res = loss(protein_embedding_proj, embedding_feature_proj)
-    # print(res)

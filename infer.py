@@ -35,7 +35,7 @@ def predict(
     ) -> tuple[list, list]:
 
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
-    ckpt_path = os.path.join(checkpoint_path, "best.pth")
+    ckpt_path = os.path.join(checkpoint_path, "concat_best_checkpoint.pth")
     if not os.path.exists(ckpt_path):
         raise ValueError("Please provide a checkpoint path for loading the models.")
 
@@ -166,7 +166,7 @@ def read_json(path):
 
 if __name__ == "__main__":
     """Example"""
-    ckpt_path = "./ckpt"
+    ckpt_path = "./ckpt/ckpt_text_GDF-MultiFusion_A-MA-MSE-Pool_seed_131"
     # Load ESM2_t33_650M_UR50D
     ESM2, alphabet = esm.pretrained.esm2_t33_650M_UR50D()
     batch_converter = alphabet.get_batch_converter()
