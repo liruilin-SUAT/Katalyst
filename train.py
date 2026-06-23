@@ -286,7 +286,7 @@ def test(args: Namespace) -> tuple[float, float, float, float]:
 if __name__ == '__main__':
     # Define hyper-parameters for training mmKcat
     parser = argparse.ArgumentParser(description='Run mmKcat for Prediction.')
-    parser.add_argument("--mode", type=str, default="train", choices=["train", "test"], help="Mode: train or test")
+    parser.add_argument("--mode", type=str, default="test", choices=["train", "test"], help="Mode: train or test")
     # training hyper-parameters
     parser.add_argument('--epoch', type=int, default=1000, help="the maximum number of training iterations")
     parser.add_argument('--nhead', type=int, default=8, help="Number of heads in Multi-Head Attention")

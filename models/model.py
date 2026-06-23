@@ -166,14 +166,10 @@ class Katalyst(nn.Module):
 
     def init_weight(self):
         modules_to_init = [
-            self.substrates_adaptor,
-            self.enzymes_seq_adaptor,
-            self.enzymes_desc_adaptor,
-            self.enzymes_graph_adaptor,
-            self.products_adaptor,
-            self.prediction_head,
-            self.aux_prediction_head,
-
+            self.substrates_adaptor, self.enzymes_seq_adaptor,
+            self.enzymes_graph_adaptor, self.products_adaptor,
+            self.prediction_head, self.aux_prediction_head,
+            self.enzymes_desc_adaptor
         ]
 
         for module in modules_to_init:
