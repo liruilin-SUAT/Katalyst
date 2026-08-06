@@ -10,7 +10,7 @@ These descriptions will be used as input features for a deep learning model to p
 
 ### Instructions
 Analyze the provided information and populate the following fields.
-Analyze the enzyme and generate descriptions for the following five fields.
+Analyze the enzyme and generate descriptions for the following four fields.
 CRITICAL CONSTRAINT: Each field MUST NOT exceed 1024 characters.
 Ensure the descriptions are concise, technical, and directly relevant to the enzyme's kinetic behavior:
 
