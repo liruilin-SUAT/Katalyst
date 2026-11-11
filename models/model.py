@@ -116,13 +116,6 @@ class Katalyst(nn.Module):
             nn.Linear(in_features=512, out_features=1280)
         )
 
-        self.enzymes_graph_adaptor = nn.Sequential(
-            nn.Linear(in_features=1024, out_features=512),
-            nn.ReLU(),
-            nn.Dropout(self.dropout),
-            nn.Linear(in_features=512, out_features=1280)
-        )
-
         self.products_adaptor = nn.Sequential(
             nn.Linear(in_features=1024, out_features=512),
             nn.ReLU(),
@@ -166,10 +159,13 @@ class Katalyst(nn.Module):
 
     def init_weight(self):
         modules_to_init = [
-            self.substrates_adaptor, self.enzymes_seq_adaptor,
-            self.enzymes_graph_adaptor, self.products_adaptor,
-            self.prediction_head, self.aux_prediction_head,
-            self.enzymes_desc_adaptor
+            self.substrates_adaptor,
+            self.enzymes_seq_adaptor,
+            self.enzymes_desc_adaptor,
+            self.products_adaptor,
+            self.prediction_head,
+            self.aux_prediction_head,
+
         ]
 
         for module in modules_to_init:

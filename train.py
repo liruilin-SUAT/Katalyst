@@ -301,7 +301,7 @@ if __name__ == '__main__':
     parser.add_argument('--lr', type=float, default=3e-5, help="learning rate")
     parser.add_argument('--t_max', type=int, default=300, help="T_max for CosineAnnealingLR scheduler")
     parser.add_argument('--early_stop_patience', type=int, default=30, help="Patience for early stopping")
-    parser.add_argument("--checkpoint_path", type=str, default="./ckpt/ckpt_text_GDF-MultiFusion_A-MA-MSE-Pool",
+    parser.add_argument("--checkpoint_path", type=str, default="./ckpt/uni_func",
                         help="Path to the models checkpoint for saving train models or loading test models")
     parser.add_argument("--datasets_path", type=str, default="./data",)
     parser.add_argument("--ablation_log", type=str, default="logs",)

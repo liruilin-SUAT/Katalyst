@@ -76,3 +76,23 @@ The following parameters can be used to customize our model:
 `early_stop_patience` specifies the number of epochs to wait for improvement before terminating training early.
 
 Use the command <code>python train.py -h</code>to check the meaning of other parameters.
+
+
+## Citation
+
+If you find this repository helpful, please cite our paper:
+
+```
+@article{li2026katalyst,
+  title={Katalyst: knowledge-guided semantic alignment via contrastive learning for enzyme turnover prediction},
+  author={Li, Ruilin and Tang, Senyu and Deng, Jiaqi and Qiu, Taixing and Guo, Fei and Tang, Jijun and Liu, Xiaoyi},
+  journal={Bioinformatics},
+  volume={42},
+  number={10},
+  pages={btag709},
+  year={2026},
+  publisher={Oxford University Press}
+}
+```
+
+
